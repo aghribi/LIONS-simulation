@@ -255,6 +255,31 @@ This table model does not make the game's physics closer to LIONS. It has no inv
 
 **Also reported, no decision taken.** Amplitude against start phase. Turn separation r_last - r_prev per tune. Distribution of radii on the last two crossings against r_ext. No blade position or thickness is chosen.
 
+**Results, CRIANN jobs 3317533 and 3317534.** `benchmarks/case_o.py`, record at 065dd41, analysis at 454be35 (the recording code is the same). Spread and mean energy reproduce the verdict tables exactly. Every extracted particle has a fit. History stays on CRIANN (`benchmarks/runs/case_o*/case_o_history.parquet`, 31 and 39 MB).
+
+| Start | Subset | Particles | Oscillation fit | Constant offset | No radial term | Predicted / actual spread | Outcome |
+|---|---|---|---|---|---|---|---|
+| 0.0909 MeV | Within 30 deg | 1462 | 0.916 | 0.009 | -0.004 | 0.00685 / 0.00687 | Supported |
+| 0.0909 MeV | All extracted | 3157 | 0.975 | -0.038 | 0.001 | 0.0204 / 0.0221 | Supported |
+| 1.04 MeV | Within 30 deg | 1462 | 0.646 | 0.083 | -0.000 | 0.00252 / 0.00275 | Partial |
+| 1.04 MeV | All extracted | 3129 | 0.979 | -0.036 | -0.004 | 0.0185 / 0.0188 | Supported |
+
+Extraction energies inside w(r_ext -+ A), with one turn gain of margin: 0.994 to 0.998.
+
+Where A comes from: late A within 30 deg is 2.55 mm from 0.0909 MeV and 0.72 mm from 1.04 MeV, a ratio of 0.28, which meets "A from the centre". The action ratio late / early is 1.87 from 0.0909 MeV and 1.69 from 1.04 MeV, outside 0.67 to 1.5, which meets "A from later". The two registered conditions are not exclusive, a flaw of this registration: most of the amplitude comes from below 1.04 MeV, and action also grows afterwards.
+
+| Start phase, deg | -180 to -120 | -120 to -90 | -90 to -60 | -60 to -30 | -30 to 0 | 0 to 30 | 30 to 60 | 60 to 90 | 90 to 180 |
+|---|---|---|---|---|---|---|---|---|---|
+| Late A, mm, from 0.0909 MeV | 7.0 | 5.3 | 4.9 | 4.2 | 3.2 | 1.7 | 3.5 | 22.4 | 9.8 |
+| Late A, mm, from 1.04 MeV | 1.9 | 1.9 | 2.0 | 1.5 | 0.78 | 0.64 | 1.9 | 3.2 | 22.3 |
+
+Turn separation r_last - r_prev, median per tune: 1.45 mm [1.08, 2.02] from 0.0909 MeV, 1.18 mm [0.98, 1.54] from 1.04 MeV. It is never zero or negative. Radii on the last two crossings against r_ext, 5 to 95%: last +0.07 to +1.79 mm and previous -1.84 to -0.06 mm from 0.0909 MeV; +0.05 to +1.30 mm and -1.35 to -0.05 mm from 1.04 MeV. Medians across particles of late A exceed the turn separation from 0.0909 MeV (2.55 mm within 30 deg against 1.45 mm) and not from 1.04 MeV (0.72 mm against 1.18 mm). No blade is chosen here.
+
+Found after the data, not registered:
+- The partial outcome at 1.04 MeV is near the limit of the metric. One turn of overshoot, about 0.0015, is about 30% of the variance at a spread of 0.00275, not the 5% assumed at 0.0068.
+- The spread depends on the definition of extraction at r_ext: a particle with an oscillating radius passes that radius at a different energy. A real septum selects by radius too, but this radius and this azimuth are chosen, not measured.
+- A second cause of A, such as the gaps kicking the orbit centre with Qr close to 1, is not separated here.
+
 ## Surrogate of the LIONS pass (plan, thresholds fixed before any training)
 
 **Inputs.** F18 has 8 knobs. Three are downstream (`deflector_kv`, `steer_x`, `source_ua`). Hidden errors merge with knobs: the field error scales `b0`, the phase error shifts `phase_deg`, and drift enters through the field error. That leaves 5 inputs: `rf_mhz`, effective `b0`, `dee_kv`, effective `phase_deg`, `buncher`.
