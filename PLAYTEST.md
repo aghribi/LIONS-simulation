@@ -103,7 +103,8 @@ that folder.
 
 ## 6. Feedback
 
-Open an issue on the GitLab project. Give the level or mission, what
+Open an issue at https://github.com/aghribi/LIONS-simulation/issues
+(a GitHub account is needed). Give the level or mission, what
 you did, what happened and what you expected, your system, and the
 output of `git describe --always --dirty`.
 
