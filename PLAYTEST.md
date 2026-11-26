@@ -28,13 +28,12 @@ Open a new terminal afterwards, then check with `uv --version`.
 
 ## 2. Get the code
 
-The project is private: your GitLab account needs access to it. Copy
-the clone address from the **Code** button of the project page, then:
-
 ```bash
-git clone <clone address>
-cd <folder of the clone>
+git clone https://github.com/aghribi/LIONS-simulation.git
+cd LIONS-simulation
 ```
+
+No account is needed: the repository is public.
 
 ## 3. Install and run
 
@@ -117,4 +116,4 @@ output of `git describe --always --dirty`.
 
 ## 8. Uninstall
 
-Delete the folder of the clone and `~/.lions_arcade`.
+Delete the `LIONS-simulation` folder and `~/.lions_arcade`.
