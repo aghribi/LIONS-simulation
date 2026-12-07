@@ -36,3 +36,9 @@ sites/.site
 sites/*.local.env
 jobs/logs/
 benchmarks/external/
+
+# macOS Finder
+.DS_Store
+
+# Claude Code agent worktrees
+.claude/worktrees/
