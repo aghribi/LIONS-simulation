@@ -255,7 +255,7 @@ This table model does not make the game's physics closer to LIONS. It has no inv
 
 **Also reported, no decision taken.** Amplitude against start phase. Turn separation r_last - r_prev per tune. Distribution of radii on the last two crossings against r_ext. No blade position or thickness is chosen.
 
-**Results, CRIANN jobs 3317533 and 3317534.** `benchmarks/case_o.py`, record at 065dd41, analysis at 454be35 (the recording code is the same). Spread and mean energy reproduce the verdict tables exactly. Every extracted particle has a fit. History stays on CRIANN (`benchmarks/runs/case_o*/case_o_history.parquet`, 31 and 39 MB).
+**Results, CRIANN jobs 3317533 and 3317534.** `benchmarks/case_o.py`, record at 065dd41, analysis at 454be35 (the recording code is the same). Spread and mean energy reproduce the verdict tables exactly. Every extracted particle has a fit. History is on CC-IN2P3 in `/sps/m4cast/iRIS/_results/_results_criann/` (`case_o*/criann-LIONS-simulation/case_o_history.parquet`, 31 and 39 MB; run index there).
 
 | Start | Subset | Particles | Oscillation fit | Constant offset | No radial term | Predicted / actual spread | Outcome |
 |---|---|---|---|---|---|---|---|

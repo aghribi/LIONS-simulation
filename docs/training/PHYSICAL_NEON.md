@@ -120,7 +120,7 @@ Measured on the design table: orbit length / (2 pi mean radius) = 1.0031 at all 
 
 **Doubts stated before running.** Single pass per tune, 25 tunes, 21 truly in spec. The spread term compares a slit closed form with tracked energies. The turn limit stays T0's, not shown converged for this machine.
 
-**Results, 2026-11-03.** CRIANN jobs 3317856 (tunes), 3317857 (`mean`), 3317858 (`energy`), all at 0a85120. `benchmarks/runs/case_v_NEON_{mean,energy}/` stay on CRIANN. All 25 tunes match case T3 in evaluations, final knobs and true read, all on harmonic 3. 12.3 core-h reserved. One deterministic pass per tune.
+**Results, 2026-11-03.** CRIANN jobs 3317856 (tunes), 3317857 (`mean`), 3317858 (`energy`), all at 0a85120. `case_v_NEON_{mean,energy}/` are on CC-IN2P3 in `/sps/m4cast/iRIS/_results/_results_criann/` (run index there). All 25 tunes match case T3 in evaluations, final knobs and true read, all on harmonic 3. 12.3 core-h reserved. One deterministic pass per tune.
 
 | Method | Tunes | T0 truly in spec | LIONS `mean` | LIONS `energy` | With T0's cos rule, `mean` / `energy` |
 |---|---|---|---|---|---|
@@ -348,7 +348,7 @@ With fewer than 10 tunes truly in spec, the fraction is reported and no outcome 
 
 **Doubts stated before running.** The model failed its energy line. No radial motion, so the model's low spread off crest favours tunes LIONS may reject. Current stays labelled, yet it is in the score and the stop, so it steers methods. The coach's rules were written for T0, and it reads the true beam in part. Differences of 1 or 2 of 20 mean nothing.
 
-**Results.** CRIANN jobs 3318461 (tests, 201 passed), 3318462 (methods), 3318463 (PPO), 3318464 (LIONS check), all at a7ae905. `benchmarks/runs/case_n/` and `case_n_verdict/` stay on CRIANN. 55 core-h reserved, against about 15 to 20 announced: constrained BO and MOBO ran slower than in case T3, medians 2549 s against 329 s and 3124 s against 739 s, not explained. No failed GP fit. All stored states reproduce their true reads.
+**Results.** CRIANN jobs 3318461 (tests, 201 passed), 3318462 (methods), 3318463 (PPO), 3318464 (LIONS check), all at a7ae905. `case_n/` and `case_n_verdict/` are on CC-IN2P3 in `/sps/m4cast/iRIS/_results/_results_criann/` (run index there). 55 core-h reserved, against about 15 to 20 announced: constrained BO and MOBO ran slower than in case T3, medians 2549 s against 329 s and 3124 s against 739 s, not explained. No failed GP fit. All stored states reproduce their true reads.
 
 **Registered outcome: the tunes hold.** Of 16 tunes truly in spec on the reduced model, 13 are in spec in LIONS without the current terms: 81%, against the 80% line and T0's 57%. All 13 also pass with current. One tune fewer would give 75%, partial. The model failed its energy line, a miss the user accepted for this test.
 
